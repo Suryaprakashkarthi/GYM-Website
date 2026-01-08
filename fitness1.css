@@ -1,0 +1,56 @@
+*{
+    margin: 0px;
+}
+.header11{
+  position: fixed;
+  top: 0px;
+ background-color: black;
+ width: 100%;
+ z-index: 100;
+}
+.menu{
+    display: flex;
+  align-items: center;
+  padding-top: 20px;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  
+  
+}
+.menu ul{
+    display: flex;
+    list-style-type: none;
+   
+    
+    
+}
+.menu ul li{
+    position: relative;
+    justify-content: space-evenly;
+    padding-left: 30px;
+    padding-top: 5px;
+    color: white;
+    background-color: black;
+ 
+}
+.menu ul li a{
+    color: white;
+    text-decoration: none;
+    display: block;
+  
+}
+.menu ul li a:hover{
+    color: red;
+   
+
+}
+.menu ul li:hover>ul{
+    display: block;
+    color: yellow;
+    
+}
+.menu ul li ul {
+    display: none;
+  position: absolute;
+  
+}

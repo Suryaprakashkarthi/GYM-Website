@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<head>
+    <title>BMI Calculator</title>
+    <link rel="icon" href="logo.webp">
+    <link rel="stylesheet" href="fitness1.css">
+</head>
+<body style="background-color: black;color: white;">
+    <header class="header11">
+        <nav class="menu">
+            <img src="logobg.webp" height="100" width="100" style="margin-bottom: 10px;">
+            <ul>
+                <li><a href="fitness.html">Home</a></li>
+                <li><a href="#"> Workouts & Programs▼</a>
+                    <ul>
+                        <li><a href="#">Weight Loss</a></li>
+                        <li><a href="#">Strength Training</a></li>
+                        <li><a href="#">Cardio</a></li>
+                    </ul>
+                 </li>
+                 <li><a href="#">Diet and Food▼</a>
+                    <ul> 
+                        <li><a href="#">Meal plans</a></li>
+                        <li><a href="#">Supplements</a></li>
+                    </ul>
+                </li>
+                <li><a href="bmi.html">BMI calculator</a></li>
+                <li id="one"> <a href="login.html">Sign in</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div style="border-width: 1px;border-color: white;border-style: solid; height: 400px; width: 700px;margin-left: 400px;margin-top: 200px;padding-bottom: 100px;border-radius: 20px;">
+        <form style="margin-top: 100px; margin-left: 200px;">
+            <label>Height  :  </label>
+            <input type="number" placeholder="In Cm" id="cm" style="background-color: black; color: white;"><br><br>
+            <label>Weight : </label>
+            <input type="number" placeholder="in Kg" id="kg" style="background-color: black; color: white;"> <br><br>
+            <button type="button" onclick="bmii()"  class="butt" style="background-color: wheat;border-radius: 20px;height: 30px;width: 100px; color:black;">Calculate</button>
+        </form>
+        <div id="result" style="margin-top: 20px; margin-left: 200px;">
+            <h3>BMI of your body</h3>
+        </div>
+        <div id="result1" style="margin-top: 40px; margin-left: 200px;"></div>
+        <table style="border-collapse: collapse;margin-top: 40px; margin-left: 200px;" border="1">
+            <tr>
+                <td>CATEGORY</td>
+                <TD>BMI RANGE KG/m^2</TD>
+            </tr>
+            <tr>
+                <td>UNDER WEIGHT</td>
+                <td>18.5</td>
+            </tr>
+            <tr>
+                <td>NORMAL</td>
+                <td>18.5 - 24.9</td>
+            </tr>
+            <tr>
+                <td>OVERWEIGHT</td>
+                <td>25 - 29.9</td>
+            </tr>
+            <tr>
+                <td>OBESE</td>
+                <td>>30</td>
+            </tr>
+        </table>
+    </div>
+
+    <style>
+        .butt:hover{
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        var a = document.getElementById("cm");
+        var b = document.getElementById("kg");
+        var r = document.getElementById("result");
+        var r1 = document.getElementById("result1");
+
+        function bmii() {
+            // Get the values from the input fields
+            var height = a.value;
+            var weight = b.value;
+
+            // Validate inputs: Check if height and weight are provided and are numbers
+            if (height === "" || weight === "") {
+                r.innerHTML = "<h3>Please enter both height and weight.</h3>";
+                r1.innerHTML = "";  // Clear the category result
+                return;  // Exit the function if inputs are invalid
+            }
+
+            if (isNaN(height) || isNaN(weight)) {
+                r.innerHTML = "<h3>Please enter valid numbers for height and weight.</h3>";
+                r1.innerHTML = "";  // Clear the category result
+                return;  // Exit the function if inputs are not numbers
+            }
+
+            // Convert height to meters and calculate BMI
+            var n1 = Number(height) / 100;  // Convert cm to meters
+            n1 = n1 * n1;  // Square the height
+            var n2 = Number(weight);
+            var bmi = n2 / n1;  // BMI formula
+            var bmiValue = bmi.toFixed(1);  // Store BMI value
+
+            // Display BMI result
+            r.innerHTML = "<h3>BMI of your body: " + bmiValue + "</h3>"; 
+
+            // Clear previous category result
+            r1.innerHTML = "";
+
+            // Determine and display the category based on BMI
+            var bmiCategory = document.createElement("h1");
+            if (bmi < 18.5) {
+                bmiCategory.textContent = "YOU ARE UNDERWEIGHT!!";
+            } else if (bmi >= 18.5 && bmi <= 24.9) {
+                bmiCategory.textContent = "YOU ARE NORMAL!!";
+            } else if (bmi >= 25 && bmi <= 29.9) {
+                bmiCategory.textContent = "YOU ARE OVERWEIGHT!!";
+            } else if (bmi >= 30) {
+                bmiCategory.textContent = "YOU ARE OBESE!!";
+            }
+            r1.append(bmiCategory);
+        }
+    </script>
+</body>
+</html>

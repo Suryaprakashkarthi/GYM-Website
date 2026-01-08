@@ -1,0 +1,137 @@
+*{
+    margin: 0px;
+    
+    
+}
+.header11{
+  position: fixed;
+  top: 0px;
+ background-color: white;
+ width: 100%;
+ z-index: 100;
+}
+.menu{
+    display: flex;
+  align-items: center;
+  padding-top: 10px;
+  margin-left: 10px;
+  margin-bottom: 10px;
+
+  
+}
+.menu ul{
+    display: flex;
+    list-style-type: none;
+   
+    
+    
+}
+.menu ul li{
+    position: relative;
+    justify-content: space-evenly;
+    padding-left: 30px;
+    padding-top: 5px;
+ 
+}
+.menu ul li a{
+    color: black;
+    text-decoration: none;
+    display: block;
+}
+.menu ul li a:hover{
+    color: red;
+
+}
+.menu ul li:hover>ul{
+    display: block;
+    color: yellow;
+}
+.menu ul li ul {
+    display: none;
+  position: absolute;
+  
+}
+.banner{
+   
+    margin: 8px;
+    margin-top: 200px;
+}
+.quotes{
+    
+    font-family: 'Times New Roman', Times, serif;
+    height: 500px;
+    width: 500px;
+justify-content: flex-start;
+background-image: url("resized_500x500.jpg");
+background-repeat: repeat;
+font-size: x-large;
+margin-left: 70px;
+padding: 10px;
+color: whitesmoke;
+display: inline-block;
+
+}
+.quotes1 {
+    border-radius: 20px;
+    font-family: 'Times New Roman', Times, serif;
+    height: 400px;
+    width: 500px;
+justify-content: flex-start;
+background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHaB340PqK8h3wmQiKage5EWoHExiriKgqcg&s");
+font-size: x-large;
+margin-left: 50px;
+padding: 10px;
+margin-top: 30px;
+margin-left: 400px;
+color: white;
+display: inline-block ;
+
+}
+.plates{
+    margin-top: 150px;
+    margin-left: 200px;
+}
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive grid */
+    gap: 20px; /* Space between grid items */
+    padding: 20px;
+    justify-content: center;
+}
+
+.container a {
+    text-decoration: none;
+    color: black;
+}
+
+.b {
+    border: 2px solid black; /* Outline for the image */
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    background-color: white;
+    padding: 10px;
+}
+.cont1{
+    display: flex;
+}
+
+.b img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.b:hover {
+    border-color: red; /* Changes outline color on hover */
+    text-decoration: underline;
+  text-decoration-color: red;
+  transform: scale(1.10); 
+ 
+}
+
+.container div {
+    text-align: center;
+    font-size: large;
+    width: 250px;
+}

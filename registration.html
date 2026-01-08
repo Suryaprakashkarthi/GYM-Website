@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="icon" href="logo.webp">
+    <link rel="stylesheet" href="fitness1.css">
+    <style>
+        body {
+            background-color: black;
+        }
+
+        .container {
+            border: 1px solid white;
+            width: 550px;
+            height: auto;
+            margin: 150px auto;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            border-radius: 20px;
+        }
+
+        h1 {
+            text-decoration: underline;
+            text-decoration-color: white;
+            color: white;
+        }
+
+        .form-group {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 10px;
+            align-items: center;
+            position: relative;
+        }
+
+        .form-group label {
+            width: 45%;
+            text-align: right;
+            margin-right: 10px;
+        }
+
+        .form-group input {
+            width: 50%;
+            padding: 5px;
+            background-color: black;
+            border: 1px solid white;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .error {
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            font-size: 14px;
+            color: red;
+            text-align: left;
+            width: 50%;
+            margin-top: 2px;
+        }
+
+        button {
+            background-color: red;
+            border-radius: 10px;
+            padding: 10px;
+            width: 100px;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: rgb(213, 83, 83);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header11">
+        <nav class="menu">
+            <img src="logobg.webp" height="100" width="100" style="margin-bottom: 10px;">
+            <ul>
+                <li><a href="fitness.html">Home</a></li>
+                <li><a href="#"> Workouts & Programs▼</a>
+                    <ul>
+                        
+                        <li><a href="strength_training.html">Strength Training</a></li>
+                        <li><a href="cardio.html">Cardio</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Diet and Food▼</a>
+                    <ul>
+                        <li><a href="#">Meal plans</a></li>
+                        <li><a href="#">Supplements</a></li>
+                    </ul>
+                </li>
+                <li><a href="bmi.html">BMI calculator</a></li>
+                <li id="one"><a href="login.html">Sign in</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Registration</h1>
+        <form id="registrationForm" style="margin-top: 20px;" novalidate>
+            <div class="form-group">
+                <label>NAME :</label>
+                <input type="text" id="name" name="name">
+                <span id="nameError" class="error"></span>
+            </div><br>
+
+            <div class="form-group">
+                <label>AGE :</label>
+                <input type="number" id="age" name="age">
+                <span id="ageError" class="error"></span>
+            </div><br>
+
+            <div class="form-group">
+                <label>E-MAIL ADDRESS :</label>
+                <input type="email" id="email" name="email">
+                <span id="emailError" class="error"></span>
+            </div><br>
+
+            <div class="form-group">
+                <label>PASSWORD :</label>
+                <input type="password" id="password" name="password">
+                <span id="passwordError" class="error"></span>
+            </div><br>
+
+            <div class="form-group">
+                <label>Confirm Password :</label>
+                <input type="password" id="confirmPassword" name="confirmPassword">
+                <span id="confirmPasswordError" class="error"></span>
+            </div><br>
+
+            <div class="form-group">
+                <label>Height :</label>
+                <input type="number" id="height" name="height" placeholder="In Cm">
+                <span id="heightError" class="error"></span>
+            </div><br>
+
+            <div class="form-group">
+                <label>Weight :</label>
+                <input type="number" id="weight" name="weight" placeholder="In kg">
+                <span id="weightError" class="error"></span>
+            </div><br>
+
+            <br>
+            <button type="submit">REGISTER</button><br>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("registrationForm").addEventListener("submit", function (e) {
+            let isValid = true;
+
+            // Clear previous errors
+            document.querySelectorAll(".error").forEach(span => span.innerText = "");
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            // Name validation: Only letters and spaces
+            if (!/^[A-Za-z\s]+$/.test(name)) {
+                document.getElementById("nameError").innerText = "*Only letters and spaces allowed.";
+                isValid = false;
+            }
+
+            // Email validation
+            if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in)$/.test(email)) {
+                document.getElementById("emailError").innerText = "*Email must end with .com or .in.";
+                isValid = false;
+            }
+
+            // Password validation: Separate sections for lowercase, uppercase, digit, and special characters
+            let lowerCaseValid = /[a-z]/.test(password);
+            let upperCaseValid = /[A-Z]/.test(password);
+            let digitValid = /\d/.test(password);
+            let specialValid = /[@$!%*?&]/.test(password);
+
+            // Clear previous password error
+            document.getElementById("passwordError").innerText = "";
+
+            if (password === "") {
+                document.getElementById("passwordError").innerText = "*Password is required.";
+                isValid = false;
+            } else {
+                if (!lowerCaseValid) {
+                    document.getElementById("passwordError").innerText = "*Include at least one lowercase letter.";
+                    isValid = false;
+                } else if (!upperCaseValid) {
+                    document.getElementById("passwordError").innerText = "*Include at least one uppercase letter.";
+                    isValid = false;
+                } else if (!digitValid) {
+                    document.getElementById("passwordError").innerText = "*Include at least one digit.";
+                    isValid = false;
+                } else if (!specialValid) {
+                    document.getElementById("passwordError").innerText = "*Include at least one special character.";
+                    isValid = false;
+                }
+            }
+
+            // Confirm Password validation: Ensure it matches the password
+            if (password !== confirmPassword) {
+                document.getElementById("confirmPasswordError").innerText = "*Passwords do not match.";
+                isValid = false;
+            }
+
+            // Prevent form submission if invalid
+            if (!isValid) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+
+</html>

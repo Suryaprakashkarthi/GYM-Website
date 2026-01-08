@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="logo.webp">
+  <link rel="stylesheet" href="fitness1.css">
+  <title>Strength Training Workout Program</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color:black;
+      margin: 0;
+      padding: 20px;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tab-button {
+      background-color: #ddd;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .tab-button.active {
+      background-color: #888;
+      color: #fff;
+    }
+    .workout-section {
+      display: none;
+    }
+    .workout-section.active {
+      display: block;
+    }
+    .workout-container {
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      max-width: 800px;
+      margin: 20px auto;
+    }
+    .workout-title {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .workout-img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    .workout-description {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.6;
+    }
+  </style>
+ 
+    <script>
+  function showSection(sectionId) {
+    const sections = document.querySelectorAll('.workout-section');
+    const buttons = document.querySelectorAll('.tab-button');
+    sections.forEach(section => section.classList.remove('active'));
+    buttons.forEach(btn => btn.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+    document.getElementById(sectionId + '-btn').classList.add('active');
+  }
+
+  function searchWorkouts() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const allSections = document.querySelectorAll(".workout-section");
+
+    allSections.forEach(section => {
+      const containers = section.querySelectorAll(".workout-container");
+      let hasMatch = false;
+
+      containers.forEach(container => {
+        const title = container.querySelector(".workout-title").textContent.toLowerCase();
+        if (title.includes(input)) {
+          container.style.display = "block";
+          hasMatch = true;
+        } else {
+          container.style.display = "none";
+        }
+      });
+
+      section.style.display = hasMatch || input === "" ? "block" : "none";
+    });
+  }
+
+
+  </script>
+</head>
+<body>
+
+  <header class="header11">
+    <nav class="menu">
+        <img src="logo.webp" height="100" width="100" style="margin-bottom: 10px;">
+        <ul>
+            <li><a href="fitness.html">Home</a></li>
+            <li><a href="#"> Workouts & Programs▼</a>
+                <ul >
+                    <li><a href="strength_training.html">Strength Training</a></li>
+                    <li><a href="cardio.html">Cardio</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Diet and Food▼</a>
+                <ul>
+                    <li><a href="#">Meal plans</a></li>
+                    <li><a href="#">Supplements</a></li>
+                </ul>
+            </li>
+            <li><a href="bmi.html">BMI calculator</a></li>
+            <li id="one"> <a href="D:\FULL STACK\IP PROJECTS\login.html">Sign in</a></li>
+        </ul>
+    </nav>
+</header><br><br><br><br><br><br><br>
+  <h1 style="text-align:center;">Strength Training Workout Program</h1>
+  <div style="text-align:center; margin-bottom: 20px;">
+  <input type="text" id="searchInput" onkeyup="searchWorkouts()" placeholder="Search workouts..." style="padding: 10px; width: 60%; border-radius: 5px; border: 1px solid #ccc;">
+</div>
+
+  <div class="tabs">
+    <button id="chest-btn" class="tab-button" onclick="showSection('chest')">Chest</button>
+    <button id="back-btn" class="tab-button" onclick="showSection('back')">Back & Lats</button>
+    <button id="shoulder-btn" class="tab-button" onclick="showSection('shoulder')">Shoulders</button>
+    <button id="legs-btn" class="tab-button" onclick="showSection('legs')">Legs</button>
+    <button id="biceps-btn" class="tab-button" onclick="showSection('biceps')">Biceps</button>
+    <button id="triceps-btn" class="tab-button" onclick="showSection('triceps')">Triceps</button>
+  
+  </div>
+
+  <div id="chest" class="workout-section">
+    <div class="workout-container">
+      <div class="workout-title">Flat Bench Press</div>
+      <img class="workout-img" src="bench.gif" alt="Flat Bench Press">
+      <div class="workout-description">Classic chest exercise focusing on the middle pectorals. Use barbell or dumbbells.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Incline Bench Press</div>
+      <img class="workout-img" src="inclinepress.gif" alt="Incline Bench Press">
+      <div class="workout-description">Targets the upper chest and front shoulders.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Decline Bench Press</div>
+      <img class="workout-img" src="declinepress.gif" alt="Decline Bench Press">
+      <div class="workout-description">Emphasizes the lower chest muscles.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Chest Press Machine</div>
+      <img class="workout-img" src="chest_press.gif" alt="Chest Press">
+      <div class="workout-description">Isolated chest movement using a machine for guided motion.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Pec Flyes</div>
+      <img class="workout-img" src="pec_fly.gif" alt="Pec Flyes">
+      <div class="workout-description">Great for chest isolation and muscle stretch.</div>
+    </div>
+  </div>
+
+  <div id="back" class="workout-section">
+    <div class="workout-container">
+      <div class="workout-title">Lat Pulldown</div>
+      <img class="workout-img" src="lat_pull_down.jfif" alt="Lat Pulldown">
+      <div class="workout-description">Strengthens lats and upper back.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Pull-Ups</div>
+      <img class="workout-img" src="pullups.gif" alt="Pull-Ups">
+      <div class="workout-description">Bodyweight exercise for lats and upper back.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Barbell Row</div>
+      <img class="workout-img" src="barbell_row.gif" alt="Barbell Row">
+      <div class="workout-description">Builds thickness in mid and lower back.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Dumbbell Row</div>
+      <img class="workout-img" src="dumbbell_row.gif" alt="Dumbbell Row">
+      <div class="workout-description">Targets back muscles individually for symmetry.</div>
+    </div>
+  </div>
+
+  <div id="shoulder" class="workout-section">
+    <div class="workout-container">
+      <div class="workout-title">Dumbbell Shoulder Press</div>
+      <img class="workout-img" src="dumbbell_press.gif" alt="Dumbbell Press">
+      <div class="workout-description">Great for overall shoulder development.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Arnold Press</div>
+      <img class="workout-img" src="arnold__press.gif" alt="Arnold Press">
+      <div class="workout-description">Targets all three deltoid heads with rotation.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Lateral Raise</div>
+      <img class="workout-img" src="lateral_rise.gif" alt="Lateral Raise">
+      <div class="workout-description">Isolates side deltoid muscles.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Front Raise</div>
+      <img class="workout-img" src="front_rise.gif" alt="Front Raise">
+      <div class="workout-description">Focuses on front deltoids.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Rear Pec Flyes</div>
+      <img class="workout-img" src="rear_pecfly.gif" alt="Rear Pec Flyes">
+      <div class="workout-description">Strengthens rear delts and upper back.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Traps Shrugs</div>
+      <img class="workout-img" src="traaps_shrug.gif" alt="Shrugs">
+      <div class="workout-description">Targets the trapezius muscles.</div>
+    </div>
+  </div>
+
+  <div id="legs" class="workout-section">
+    <div class="workout-container">
+      <div class="workout-title">Weighted Squats</div>
+      <img class="workout-img" src="weighted_squat.gif" alt="Squats">
+      <div class="workout-description">Compound leg workout for quads, glutes, and hamstrings.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Lunges</div>
+      <img class="workout-img" src="lunges.gif" alt="Lunges">
+      <div class="workout-description">Great for unilateral leg strength and balance.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Leg Press</div>
+      <img class="workout-img" src="leg_press.gif" alt="Leg Press">
+      <div class="workout-description">Machine-based compound leg exercise.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Leg Raise</div>
+      <img class="workout-img" src="calves_rise.gif" alt="Leg Raise">
+      <div class="workout-description">Works lower abdominals and hip flexors.</div>
+    </div>
+  </div>
+
+  <div id="biceps" class="workout-section">
+    <div class="workout-container">
+      <div class="workout-title">Biceps Curl</div>
+      <img class="workout-img" src="bicep_curl.gif" alt="Biceps Curl">
+      <div class="workout-description">Basic biceps isolation exercise.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Hammer Curl</div>
+      <img class="workout-img" src="hammer_curl.gif" alt="Hammer Curl">
+      <div class="workout-description">Targets brachialis and biceps.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">eZ-Bar Preacher Curl</div>
+      <img class="workout-img" src="ez_curl.gif" alt="Z-Bar Curl">
+      <div class="workout-description">Reduces wrist strain and works entire biceps.</div>
+    </div>
+  </div>
+
+  <div id="triceps" class="workout-section">
+    <div class="workout-container">
+      <div class="workout-title">Rope Pulldown</div>
+      <img class="workout-img" src="rope_pulldown.gif" alt="Rope Pulldown">
+      <div class="workout-description">Isolates triceps using cable machine.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Skull Crusher</div>
+      <img class="workout-img" src="skull_crush.gif" alt="Skull Crusher">
+      <div class="workout-description">Targets long head of triceps.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Triceps Overhead Extension</div>
+      <img class="workout-img" src="overhead_extension.gif" alt="Skull Crusher">
+      <div class="workout-description">The long head of the triceps is especially activated because your arms are positioned overhead, putting it under stretch and making it do more of the work.</div>
+    </div>
+  </div>
+
+ 
+</body>
+</html>

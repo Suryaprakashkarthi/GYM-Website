@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="logo.webp">
+    <link rel="stylesheet" href="fitness1.css">
+  <title>Cardio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: black;
+      margin: 0;
+      padding: 20px;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tab-button {
+      background-color: #ddd;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .tab-button.active {
+      background-color: #888;
+      color: #fff;
+    }
+    .workout-section {
+      display: none;
+    }
+    .workout-section.active {
+      display: block;
+    }
+    .workout-container {
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      max-width: 800px;
+      margin: 20px auto;
+    }
+    .workout-title {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .workout-img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    .workout-description {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.6;
+    }
+    h1 {
+      text-align: center;
+      color: white;
+    }
+  </style>
+  <script>
+    function showSection(sectionId) {
+      const sections = document.querySelectorAll('.workout-section');
+      const buttons = document.querySelectorAll('.tab-button');
+      sections.forEach(section => section.classList.remove('active'));
+      buttons.forEach(btn => btn.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+      document.getElementById(sectionId + '-btn').classList.add('active');
+    }
+
+    // Set default tab on load
+    window.onload = function() {
+      showSection('cardio');
+    };
+  </script>
+</head>
+<body>
+    <header class="header11">
+        <nav class="menu">
+            <img src="logo.webp" height="100" width="100" style="margin-bottom: 10px;">
+            <ul>
+                <li><a href="fitness.html">Home</a></li>
+                <li><a href="#"> Workouts & Programs▼</a>
+                    <ul >
+                        <li><a href="strength_training.html">Strength Training</a></li>
+                        <li><a href="cardio.html">Cardio</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Diet and Food▼</a>
+                    <ul>
+                        <li><a href="#">Meal plans</a></li>
+                        <li><a href="#">Supplements</a></li>
+                    </ul>
+                </li>
+                <li><a href="bmi.html">BMI calculator</a></li>
+                <li id="one"> <a href="D:\FULL STACK\IP PROJECTS\login.html">Sign in</a></li>
+            </ul>
+        </nav>
+    </header><br><br><br><br><br><br><br>
+
+  <h1> Cardio Workout Program</h1>
+
+ 
+
+  <!-- Cardio Section -->
+  <div id="cardio" class="workout-section">
+    <div class="workout-container">
+      <div class="workout-title">Jump Rope</div>
+      <img class="workout-img" src="jump_rope.gif" alt="Jump Rope">
+      <div class="workout-description">Boosts cardiovascular fitness and burns calories fast.</div>
+    </div>
+    <div class="workout-container">
+      <div class="workout-title">Treadmill Run</div>
+      <img class="workout-img" src="treadmill.gif" alt="Treadmill Run">
+      <div class="workout-description">Improves stamina and endurance.</div>
+    </div>
+  </div>
+  <div class="workout-container">
+    <div class="workout-title">Burpee</div>
+    <img class="workout-img" src="burpee.gif" alt="Treadmill Run">
+    <div class="workout-description">"Burpees target the entire body, especially the legs, chest, arms, and core."</div>
+  </div>
+</div>
+
+<div class="workout-container">
+    <div class="workout-title">Mountain climbs</div>
+    <img class="workout-img" src="mountain_climb.gif" alt="Treadmill Run">
+    <div class="workout-description">"Mountain climbers target the core, shoulders, chest, and legs."</div>
+  </div>
+</div>
+
+<div class="workout-container">
+    <div class="workout-title">Jumping Jacks</div>
+    <img class="workout-img" src="Jumping-jack.gif" alt="Treadmill Run">
+    <div class="workout-description">"Jumping jacks target the legs, shoulders, and core while boosting heart rate."</div>
+  </div>
+</div>
+
+  
+
+</body>
+</html>
